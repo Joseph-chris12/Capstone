@@ -23,11 +23,15 @@ with RLS on. Storage has two public buckets, `ar-targets` and `ar-videos`.
 To recreate it on another project: Supabase → **SQL Editor** → paste and run
 `supabase/schema.sql`, then `supabase/storage.sql`. Both are safe to re-run.
 
-**Feedback form:** also run `supabase/feedback.sql` on the project the app
-points at. It adds the `feedback` table and a private `feedback-attachments`
-bucket; the app can add feedback but never read it back. Until it is run, the
-form says "Feedback is not set up on the server yet."
-Read submissions in **Table Editor → feedback**.
+**Feedback form:** the `feedback` table is applied to `capstone` (migration
+`ar_gallery_feedback_table`), with RLS: the app can add feedback but never read
+it back. Read submissions in **Table Editor → feedback**.
+
+The private `feedback-attachments` photo bucket is **not** created yet, so a
+feedback sent *with* a photo fails with "Could not upload the photo"; without a
+photo it works. To enable photos, run the storage part of
+`supabase/feedback.sql` (from `insert into storage.buckets` to the end) in the
+SQL Editor. On a new project, run the whole file.
 
 ## 2. Add two GitHub secrets (one time)
 
