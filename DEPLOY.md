@@ -23,6 +23,16 @@ with RLS on. Storage has two public buckets, `ar-targets` and `ar-videos`.
 To recreate it on another project: Supabase → **SQL Editor** → paste and run
 `supabase/schema.sql`, then `supabase/storage.sql`. Both are safe to re-run.
 
+**Feedback form:** the `feedback` table is applied to `capstone` (migration
+`ar_gallery_feedback_table`), with RLS: the app can add feedback but never read
+it back. Read submissions in **Table Editor → feedback**.
+
+The private `feedback-attachments` photo bucket is **not** created yet, so a
+feedback sent *with* a photo fails with "Could not upload the photo"; without a
+photo it works. To enable photos, run the storage part of
+`supabase/feedback.sql` (from `insert into storage.buckets` to the end) in the
+SQL Editor. On a new project, run the whole file.
+
 ## 2. Add two GitHub secrets (one time)
 
 GitHub → this repo → **Settings → Secrets and variables → Actions →
@@ -83,9 +93,12 @@ Point the camera at one of the posters — or at its photo on a laptop screen.
 Within a few seconds the clip should play on top of it and the title, artist
 and description slide up from the bottom.
 
+- A new install opens on the **Tutorial** tab; tap **Try First Scan Now** or
+  the **Scan** tab. Later launches open straight on Scan.
 - If **Tap to play** appears, tap it (some phones block autoplay).
-- Sound starts muted; use the speaker icon top-left.
-- The grid icon top-right lists every artwork.
+- Sound starts muted; use the speaker button (top-left, or on the artwork card).
+- After the first recognition, the **Scanned** pill top-right lists every
+  artwork; **Feedback** is top-right in the header.
 - **Behind the Blinds** (the blue/red waves) is not recognised: its repeating
   stripes give the tracker too little to lock onto.
 
